@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT FUNCTION NANAS MUDA</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+  body {
+    min-height:100vh;
+    background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    background-size:400% 400%;
+    animation: bgShift 15s ease infinite;
+    color:#fff;
+    padding-bottom:40px;
+    overflow-x:hidden;
+  }
+  @keyframes bgShift {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  /* HEADER */
+  header {
+    text-align:center;
+    padding:25px 15px 10px;
+    position:relative;
+  }
+  header h1 {
+    font-size:2rem;
+    letter-spacing:2px;
+    background: linear-gradient(90deg,#ff6ec4,#7873f5,#4ade80,#facc15,#ff6ec4);
+    background-size:300% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation: textFlow 6s linear infinite;
+    text-shadow:0 0 20px rgba(255,255,255,.2);
+  }
+  @keyframes textFlow {
+    0%{background-position:0% 50%}
+    100%{background-position:300% 50%}
+  }
+  header p {
+    margin-top:6px;
+    font-size:.9rem;
+    color:#cbd5e1;
+  }
+
+  /* ROBOT ANIMASI */
+  .robot-wrap {
+    display:flex;
+    justify-content:center;
+    margin:15px 0 5px;
+  }
+  .robot {
+    position:relative;
+    width:70px;
+    height:90px;
+    animation: robotFloat 2.2s ease-in-out infinite;
+  }
+  @keyframes robotFloat {
+    0%,100%{transform:translateY(0) rotate(-2deg)}
+    50%{transform:translateY(-12px) rotate(2deg)}
+  }
+  .robot .head {
+    width:50px;height:40px;
+    background:linear-gradient(145deg,#60a5fa,#3b82f6);
+    border-radius:12px;
+    margin:0 auto;
+    position:relative;
+    box-shadow:0 0 15px #3b82f6aa;
+  }
+  .robot .eye {
+    width:8px;height:8px;
+    background:#fff;
+    border-radius:50%;
+    position:absolute;
+    top:14px;
+    animation: blink 3s infinite;
+  }
+  .robot .eye.left{left:10px}
+  .robot .eye.right{right:10px}
+  @keyframes blink {
+    0%,90%,100%{transform:scaleY(1)}
+    95%{transform:scaleY(.1)}
+  }
+  .robot .antenna {
+    width:4px;height:14px;
+    background:#facc15;
+    margin:0 auto;
+    position:relative;
+  }
+  .robot .antenna::after {
+    content:'';
+    position:absolute;
+    top:-7px;left:-4px;
+    width:12px;height:12px;
+    background:#facc15;
+    border-radius:50%;
+    box-shadow:0 0 12px #facc15;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{transform:scale(1);opacity:1}
+    50%{transform:scale(1.3);opacity:.6}
+  }
+  .robot .body {
+    width:44px;height:34px;
+    background:linear-gradient(145deg,#a78bfa,#7c3aed);
+    border-radius:8px;
+    margin:3px auto 0;
+    position:relative;
+    box-shadow:0 0 15px #7c3aedaa;
+  }
+  .robot .arm {
+    width:10px;height:24px;
+    background:#60a5fa;
+    border-radius:5px;
+    position:absolute;
+    top:2px;
+    animation: wave 1.5s ease-in-out infinite;
+  }
+  .robot .arm.left{left:-12px; transform-origin:top center;}
+  .robot .arm.right{right:-12px; transform-origin:top center; animation-delay:.5s;}
+  @keyframes wave {
+    0%,100%{transform:rotate(0deg)}
+    50%{transform:rotate(35deg)}
+  }
+  .robot .legs {
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin-top:2px;
+  }
+  .robot .leg {
+    width:10px;height:14px;
+    background:#3b82f6;
+    border-radius:0 0 4px 4px;
+  }
+
+  /* MUSIC BAR */
+  .music-bar {
+    max-width:420px;
+    margin:10px auto 20px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:30px;
+    padding:8px 15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    backdrop-filter:blur(8px);
+  }
+  .music-bar .disc {
+    width:28px;height:28px;
+    border-radius:50%;
+    background:conic-gradient(#ff6ec4,#7873f5,#4ade80,#facc15,#ff6ec4);
+    animation: spin 3s linear infinite;
+    flex-shrink:0;
+  }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  .music-bar audio {
+    flex:1;
+    height:32px;
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  /* CARD ROLE */
+  .container {
+    max-width:760px;
+    margin:0 auto;
+    padding:0 15px;
+  }
+  .section-title {
+    text-align:center;
+    font-size:1.2rem;
+    margin:25px 0 15px;
+    color:#facc15;
+    letter-spacing:1px;
+  }
+  .cards {
+    display:grid;
+    gap:14px;
+  }
+  .card {
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:16px;
+    padding:18px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 25px rgba(0,0,0,.3);
+    transition:.25s;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.12),transparent);
+    transform:translateX(-100%);
+    transition:.6s;
+  }
+  .card:hover::before { transform:translateX(100%); }
+  .card:hover { transform:translateY(-4px); border-color:#facc15aa; }
+  .card .role-name {
+    font-size:1.1rem;
+    font-weight:700;
+    color:#4ade80;
+    margin-bottom:4px;
+  }
+  .card .price {
+    font-size:1rem;
+    color:#facc15;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .card .price span { font-size:.8rem; color:#cbd5e1; font-weight:400; }
+  .buy-btn {
+    display:inline-block;
+    width:100%;
+    text-align:center;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    font-weight:700;
+    font-size:.95rem;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(90deg,#ff6ec4,#7873f5);
+    background-size:200% 100%;
+    transition:.3s;
+  }
+  .buy-btn:hover {
+    background-position:100% 0;
+    box-shadow:0 0 18px #7873f5aa;
+  }
+
+  /* FITUR LIST */
+  .fitur-box {
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:16px;
+    padding:18px;
+    margin-top:10px;
+  }
+  .fitur-box h3 {
+    color:#a78bfa;
+    margin-bottom:10px;
+    font-size:1.05rem;
+  }
+  .fitur-list {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .fitur-item {
+    background:rgba(74,222,128,.15);
+    border:1px solid #4ade8055;
+    color:#4ade80;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:.82rem;
+    font-weight:600;
+  }
+
+  /* KONTAK */
+  .contact-box {
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    margin-top:12px;
+    flex-wrap:wrap;
+  }
+  .contact-box a {
+    text-decoration:none;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:12px;
+    font-weight:600;
+    font-size:.9rem;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:.25s;
+  }
+  .wa { background:linear-gradient(135deg,#25d366,#128c7e); }
+  .tg { background:linear-gradient(135deg,#0088cc,#005f87); }
+  .contact-box a:hover { transform:translateY(-3px); box-shadow:0 0 15px rgba(255,255,255,.25); }
+
+  /* PAYMENT */
+  .payment {
+    max-width:760px;
+    margin:30px auto 0;
+    padding:0 15px;
+  }
+  .payment h2 {
+    text-align:center;
+    color:#facc15;
+    margin-bottom:15px;
+    font-size:1.15rem;
+    letter-spacing:1px;
+  }
+  .pay-box {
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:16px;
+    padding:18px;
+    backdrop-filter:blur(10px);
+  }
+  .pay-item {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px dashed rgba(255,255,255,.15);
+  }
+  .pay-item:last-child { border-bottom:none; }
+  .pay-item .icon {
+    width:40px;height:40px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#facc15,#f97316);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;
+    color:#111;
+    flex-shrink:0;
+    font-size:.85rem;
+  }
+  .pay-item .info { flex:1; }
+  .pay-item .info .label {
+    font-size:.75rem;
+    color:#cbd5e1;
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  .pay-item .info .value {
+    font-weight:700;
+    font-size:.95rem;
+    color:#fff;
+    word-break:break-all;
+  }
+  .qris-img {
+    width:100%;
+    max-width:220px;
+    border-radius:12px;
+    margin-top:8px;
+    border:2px solid #facc15;
+    display:block;
+  }
+  .note {
+    margin-top:15px;
+    background:rgba(239,68,68,.12);
+    border:1px solid #ef444455;
+    border-radius:12px;
+    padding:12px;
+    font-size:.85rem;
+    color:#fca5a5;
+    text-align:center;
+    line-height:1.5;
+  }
+  .note strong { color:#f87171; }
+
+  /* MODAL */
+  .modal-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(5px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:20px;
+  }
+  .modal-overlay.show { display:flex; }
+  .modal {
+    background:linear-gradient(145deg,#1e1b4b,#312e81);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:20px;
+    padding:25px 20px;
+    max-width:380px;
+    width:100%;
+    text-align:center;
+    box-shadow:0 0 40px rgba(120,115,245,.5);
+    animation: modalPop .3s ease;
+  }
+  @keyframes modalPop {
+    from{transform:scale(.8);opacity:0}
+    to{transform:scale(1);opacity:1}
+  }
+  .modal h3 {
+    color:#facc15;
+    margin-bottom:8px;
+    font-size:1.15rem;
+  }
+  .modal p {
+    font-size:.88rem;
+    color:#cbd5e1;
+    margin-bottom:18px;
+    line-height:1.5;
+  }
+  .modal .order-btns {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .modal .order-btns a {
+    text-decoration:none;
+    color:#fff;
+    padding:12px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:.95rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:.25s;
+  }
+  .modal .order-btns a:hover { transform:scale(1.03); }
+  .modal .close-btn {
+    margin-top:14px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,.3);
+    color:#cbd5e1;
+    padding:8px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:.85rem;
+  }
+
+  footer {
+    text-align:center;
+    margin-top:35px;
+    font-size:.78rem;
+    color:#94a3b8;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PT FUNCTION NANAS MUDA</h1>
+  <p>⚡ Jasa Function Terpercaya • Cepat • Aman ⚡</p>
+
+  <!-- ROBOT ANIMASI -->
+  <div class="robot-wrap">
+    <div class="robot">
+      <div class="antenna"></div>
+      <div class="head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+      </div>
+      <div class="body">
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+      </div>
+      <div class="legs">
+        <div class="leg"></div>
+        <div class="leg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="music-bar">
+    <div class="disc"></div>
+    <audio controls autoplay loop>
+      <source src="https://files.catbox.moe/xj79b8.m4a" type="audio/mp4">
+      Browser kamu tidak mendukung audio.
+    </audio>
+  </div>
+</header>
+
+<div class="container">
+  <h2 class="section-title">💼 DAFTAR HARGA ROLE</h2>
+
+  <div class="cards">
+    <!-- PT FUNC -->
+    <div class="card">
+      <div class="role-name">PT FUNC</div>
+      <div class="price">Rp 50.000 <span>/ role</span></div>
+      <button class="buy-btn" onclick="openOrder('PT FUNC')">BELI PT FUNC</button>
+    </div>
+
+    <!-- TK FUNC -->
+    <div class="card">
+      <div class="role-name">TK FUNC</div>
+      <div class="price">Rp 65.000 <span>/ role</span></div>
+      <button class="buy-btn" onclick="openOrder('TK FUNC')">BELI TK FUNC</button>
+    </div>
+
+    <!-- STAF FUNC -->
+    <div class="card">
+      <div class="role-name">STAF FUNC</div>
+      <div class="price">Rp 85.000 <span>/ role</span></div>
+      <button class="buy-btn" onclick="openOrder('STAF FUNC')">BELI STAF FUNC</button>
+    </div>
+  </div>
+
+  <!-- FITUR -->
+  <h2 class="section-title">✨ FITUR TERSEDIA</h2>
+  <div class="fitur-box">
+    <h3>Daftar Fitur:</h3>
+    <div class="fitur-list">
+      <div class="fitur-item">DELAY X CRASH</div>
+      <div class="fitur-item">DELAY INVISIBLE</div>
+      <div class="fitur-item">BLANK HARD</div>
+      <div class="fitur-item">BLANK SPAM</div>
+      <div class="fitur-item">FORCELASE</div>
+      <div class="fitur-item">DELAY X FREEZE</div>
+      <div class="fitur-item">FREEZEE</div>
+      <div class="fitur-item">BAN GRUP</div>
+      <div class="fitur-item">DELAY GRUP</div>
+      <div class="fitur-item">BLANK GRUP</div>
+      <div class="fitur-item">DLL</div>
+    </div>
+  </div>
+
+  <!-- KONTAK -->
+  <h2 class="section-title">📞 HUBUNGI KAMI</h2>
+  <div class="contact-box">
+    <a class="wa" href="https://wa.me/6285941844119" target="_blank">💬 WhatsApp</a>
+    <a class="tg" href="https://t.me/andrasukablonde" target="_blank">✈️ Telegram</a>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div class="payment">
+  <h2>📌 DETAIL PEMBAYARAN</h2>
+  <div class="pay-box">
+    <div class="pay-item">
+      <div class="icon">QR</div>
+      <div class="info">
+        <div class="label">QRIS</div>
+        <div class="value">A.N ANDRA</div>
+        <img class="qris-img" src="https://files.catbox.moe/1wqdhl.jpg" alt="QRIS">
+      </div>
+    </div>
+    <div class="pay-item">
+      <div class="icon">D</div>
+      <div class="info">
+        <div class="label">DANA</div>
+        <div class="value">085882573701</div>
+        <div class="value" style="font-size:.8rem;color:#cbd5e1">A.N RUMIYATI</div>
+      </div>
+    </div>
+    <div class="pay-item">
+      <div class="icon">G</div>
+      <div class="info">
+        <div class="label">GOPAY</div>
+        <div class="value">085882573701</div>
+        <div class="value" style="font-size:.8rem;color:#cbd5e1">A.N DIANDRA</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    ⚠️ <strong>CATATAN :</strong> JANGAN LUPA SIMPAN &amp; BAWA BUKTI TRANSFER AGAR PESANAN KAMU SEGERA DIPROSES ‼<br>
+    QR BISA DI UNDUH DAN DANA SAMA GOPAY BISA DI SALAIN
+  </div>
+</div>
+
+<footer>
+  © 2025 PT FUNCTION NANAS MUDA — All Rights Reserved
+</footer>
+
+<!-- MODAL ORDER -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">Order Role</h3>
+    <p id="modalText">Pilih metode pemesanan:</p>
+    <div class="order-btns">
+      <a id="waLink" class="wa" href="#" target="_blank">💬 Order melalui WhatsApp</a>
+      <a id="tgLink" class="tg" href="#" target="_blank">✈️ Order melalui Telegram</a>
+    </div>
+    <button class="close-btn" onclick="closeModal()">Tutup</button>
+  </div>
+</div>
+
+<script>
+  const WA_NUMBER = "6285941844119";
+  const TG_USER = "andrasukablonde";
+
+  function openOrder(role) {
+    const pesan = `ASSALAMUALAIKUM MAS ANDRA SAYA MAU BELI PT FUNCTION NANAS MUDA ROLE ${role}`;
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
+    const tgUrl = `https://t.me/${TG_USER}?text=${encodeURIComponent(pesan)}`;
+
+    document.getElementById('modalTitle').innerText = `Order ${role}`;
+    document.getElementById('modalText').innerText = `Pilih metode pemesanan untuk role ${role}:`;
+    document.getElementById('waLink').href = waUrl;
+    document.getElementById('tgLink').href = tgUrl;
+
+    document.getElementById('modalOverlay').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('show');
+  }
+
+  // Tutup modal jika klik di luar
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+
+</body>
+</html>
